@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news_articles",
+  "info": {
+    "singularName": "news",
+    "pluralName": "news-articles",
+    "displayName": "News Article",
+    "description": "Fusteka Group news and press releases"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "title_ar": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "excerpt": { "type": "text" },
+    "excerpt_ar": { "type": "text" },
+    "content": { "type": "richtext" },
+    "content_ar": { "type": "richtext" },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "category": {
+      "type": "enumeration",
+      "enum": ["Press Release", "News", "Insight"]
+    },
+    "publishedDate": { "type": "date" },
+    "author": { "type": "string" },
+    "featured": { "type": "boolean", "default": false }
+  }
+}

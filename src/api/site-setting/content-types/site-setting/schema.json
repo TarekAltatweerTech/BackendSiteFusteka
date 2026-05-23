@@ -1,0 +1,22 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Setting",
+    "description": "Global site configuration"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "siteName": { "type": "string", "default": "Fusteka Group" },
+    "siteDescription": { "type": "text" },
+    "logo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "favicon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "socialLinks": { "type": "json" },
+    "contactEmail": { "type": "email" },
+    "contactPhone": { "type": "string" },
+    "address": { "type": "text" },
+    "address_ar": { "type": "text" }
+  }
+}

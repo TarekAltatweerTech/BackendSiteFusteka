@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "career_applications",
+  "info": {
+    "singularName": "career-application",
+    "pluralName": "career-applications",
+    "displayName": "Career Application",
+    "description": "Job application submissions"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "firstName": { "type": "string", "required": true },
+    "lastName": { "type": "string", "required": true },
+    "email": { "type": "email", "required": true },
+    "phone": { "type": "string", "required": true },
+    "position": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::career.career",
+      "inversedBy": "applications"
+    },
+    "coverLetter": { "type": "richtext" },
+    "resume": { "type": "media", "multiple": false, "allowedTypes": ["files"] },
+    "portfolio": { "type": "media", "multiple": false, "allowedTypes": ["files"] }
+  }
+}

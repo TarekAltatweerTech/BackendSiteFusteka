@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "brands",
+  "info": {
+    "singularName": "brand",
+    "pluralName": "brands",
+    "displayName": "Brand",
+    "description": "Fusteka Group brand portfolio"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "name_ar": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "description": { "type": "richtext" },
+    "description_ar": { "type": "richtext" },
+    "logo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "gallery": { "type": "media", "multiple": true, "allowedTypes": ["images"] },
+    "marketInfo": { "type": "json" },
+    "foundedYear": { "type": "integer" },
+    "website": { "type": "string" },
+    "order": { "type": "integer", "default": 0 }
+  }
+}
