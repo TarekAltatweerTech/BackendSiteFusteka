@@ -21,6 +21,8 @@ async function setupPublicPermissions(strapi) {
     { action: 'api::site-setting.site-setting.find' },
     { action: 'api::contact-message.contact-message.create' },
     { action: 'api::career-application.career-application.create' },
+    // Allow public visitors to upload resume/portfolio files attached to their application.
+    { action: 'plugin::upload.content-api.upload' },
   ];
 
   for (const perm of permissions) {
@@ -46,10 +48,10 @@ async function seedContent(strapi) {
     data: [
       {
         name: 'Fusteka Ice Cream',
-        name_ar: 'فوستيكا للآيس كريم',
+        name_ar: 'فستقة للآيس كريم',
         slug: 'fusteka-ice-cream',
         description: '<p>Fusteka Ice Cream is the flagship brand of Fusteka Group, bringing premium frozen desserts to Iraqi households for over two decades. Manufactured in our state-of-the-art facility in Basra, every product combines international quality standards with locally-inspired flavors that Iraqi consumers love.</p><p>From classic vanilla to exotic fruit blends, our extensive product range caters to retail, wholesale, and food service channels across Iraq. Our commitment to quality ingredients, strict hygiene standards, and innovative production techniques has made Fusteka Ice Cream a trusted name in every Iraqi home.</p>',
-        description_ar: '<p>فوستيكا للآيس كريم هي العلامة التجارية الرائدة لمجموعة فوستيكا، حيث تقدم الحلويات المجمدة الفاخرة للأسر العراقية منذ أكثر من عقدين.</p>',
+        description_ar: '<p>فستقة للآيس كريم هي العلامة التجارية الرائدة لمجموعة فستقة، حيث تقدم الحلويات المجمدة الفاخرة للأسر العراقية منذ أكثر من عقدين.</p>',
         foundedYear: 2000,
         website: 'https://fusteka.com',
         order: 1,
@@ -60,7 +62,7 @@ async function seedContent(strapi) {
         name_ar: 'جيكور للأغذية',
         slug: 'jekor-food',
         description: '<p>Jekor Food is Fusteka Group\'s diversified food manufacturing division, producing a wide range of high-quality frozen and ambient food products for the Iraqi market. Our portfolio spans frozen vegetables, prepared meals, dairy alternatives, and specialty food items that meet the evolving tastes of Iraqi consumers.</p><p>With a focus on food safety, nutritional value, and consistent quality, Jekor Food serves both retail consumers and B2B clients including hotels, restaurants, and institutional caterers across Iraq.</p>',
-        description_ar: '<p>جيكور للأغذية هي قسم تصنيع الأغذية المتنوع في مجموعة فوستيكا، حيث تنتج مجموعة واسعة من المنتجات الغذائية المجمدة عالية الجودة.</p>',
+        description_ar: '<p>جيكور للأغذية هي قسم تصنيع الأغذية المتنوع في مجموعة فستقة، حيث تنتج مجموعة واسعة من المنتجات الغذائية المجمدة عالية الجودة.</p>',
         foundedYear: 2005,
         website: 'https://jekor.com',
         order: 2,
@@ -110,12 +112,12 @@ async function seedContent(strapi) {
     data: [
       {
         title: 'Fusteka Group Expands Production Capacity in Basra',
-        title_ar: 'مجموعة فوستيكا توسع طاقتها الإنتاجية في البصرة',
+        title_ar: 'مجموعة فستقة توسع طاقتها الإنتاجية في البصرة',
         slug: 'fusteka-expands-production-basra',
         excerpt: 'New production line investment increases ice cream manufacturing capacity by 40% to meet growing demand across Iraq.',
         excerpt_ar: 'استثمار في خط إنتاج جديد يزيد طاقة تصنيع الآيس كريم بنسبة 40٪.',
         content: '<p>Fusteka Group is pleased to announce the completion of a major expansion of its ice cream production facility in Basra, increasing manufacturing capacity by 40%. The new production line, equipped with the latest European technology, will enable us to better serve the growing demand for premium frozen desserts across Iraq.</p><p>This investment reinforces our commitment to the Iraqi market and our confidence in the country\'s economic potential. The expansion has also created 50 new jobs for the local community in Basra.</p>',
-        content_ar: '<p>يسر مجموعة فوستيكا الإعلان عن الانتهاء من توسعة كبيرة لمنشأة إنتاج الآيس كريم في البصرة.</p>',
+        content_ar: '<p>يسر مجموعة فستقة الإعلان عن الانتهاء من توسعة كبيرة لمنشأة إنتاج الآيس كريم في البصرة.</p>',
         category: 'Press Release', publishedDate: '2025-11-15',
         author: 'Fusteka Group Communications', featured: true, publishedAt: new Date(),
       },
@@ -126,18 +128,18 @@ async function seedContent(strapi) {
         excerpt: 'New product line supports Iraqi agriculture by sourcing locally grown vegetables for the frozen food market.',
         excerpt_ar: 'خط إنتاج جديد يدعم الزراعة العراقية من خلال توفير الخضروات المزروعة محلياً.',
         content: '<p>Jekor Food, a division of Fusteka Group, has launched a new line of frozen vegetables sourced from local Iraqi farms. The initiative supports domestic agriculture while providing consumers with high-quality, nutritious frozen vegetables produced to international standards.</p><p>The new line includes okra, peas, cauliflower, and mixed vegetable blends — all staples of Iraqi cuisine, now available in convenient frozen form.</p>',
-        content_ar: '<p>أطلقت جيكور للأغذية، إحدى أقسام مجموعة فوستيكا، خطاً جديداً من الخضروات المجمدة.</p>',
+        content_ar: '<p>أطلقت جيكور للأغذية، إحدى أقسام مجموعة فستقة، خطاً جديداً من الخضروات المجمدة.</p>',
         category: 'News', publishedDate: '2025-09-20',
         author: 'Product Development Team', featured: true, publishedAt: new Date(),
       },
       {
         title: 'Fusteka Group Achieves ISO 22000 Certification',
-        title_ar: 'مجموعة فوستيكا تحصل على شهادة ISO 22000',
+        title_ar: 'مجموعة فستقة تحصل على شهادة ISO 22000',
         slug: 'fusteka-iso-22000-certification',
         excerpt: 'International food safety certification reaffirms our commitment to the highest quality and safety standards.',
         excerpt_ar: 'شهادة سلامة الأغذية الدولية تؤكد التزامنا بأعلى معايير الجودة والسلامة.',
         content: '<p>Fusteka Group is proud to announce that all our production facilities in Basra have achieved ISO 22000:2018 certification for food safety management systems. This internationally recognized certification demonstrates our commitment to maintaining the highest food safety standards across all operations.</p><p>The certification process involved comprehensive audits of our facilities, processes, and documentation by accredited international inspectors.</p>',
-        content_ar: '<p>تفتخر مجموعة فوستيكا بالإعلان عن حصول جميع منشآتها الإنتاجية في البصرة على شهادة ISO 22000:2018.</p>',
+        content_ar: '<p>تفتخر مجموعة فستقة بالإعلان عن حصول جميع منشآتها الإنتاجية في البصرة على شهادة ISO 22000:2018.</p>',
         category: 'Press Release', publishedDate: '2025-07-10',
         author: 'Quality Assurance Team', featured: false, publishedAt: new Date(),
       },
@@ -215,7 +217,7 @@ async function seedContent(strapi) {
     await strapi.query('api::site-setting.site-setting').create({
       data: {
         siteName: 'Fusteka Group',
-        siteName_ar: 'مجموعة فوستيكا',
+        siteName_ar: 'مجموعة فستقة',
         siteDescription: 'A leading Iraqi FMCG company headquartered in Basra, specializing in ice cream, frozen food manufacturing, and distribution across Iraq.',
         contactEmail: 'info@fustekagroup.com',
         contactPhone: '+964 XXX XXX XXXX',

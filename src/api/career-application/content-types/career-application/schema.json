@@ -21,6 +21,6 @@
     },
     "coverLetter": { "type": "richtext" },
     "resume": { "type": "media", "multiple": false, "allowedTypes": ["files"] },
-    "portfolio": { "type": "media", "multiple": false, "allowedTypes": ["files"] }
+    "portfolio": { "type": "media", "multiple": false, "allowedTypes": ["files", "images"] }
   }
 }

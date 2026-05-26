@@ -540,7 +540,7 @@ export interface ApiCareerApplicationCareerApplication
     > &
       Schema.Attribute.Private;
     phone: Schema.Attribute.String & Schema.Attribute.Required;
-    portfolio: Schema.Attribute.Media<'files'>;
+    portfolio: Schema.Attribute.Media<'files' | 'images'>;
     position: Schema.Attribute.Relation<'manyToOne', 'api::career.career'>;
     publishedAt: Schema.Attribute.DateTime;
     resume: Schema.Attribute.Media<'files'>;
