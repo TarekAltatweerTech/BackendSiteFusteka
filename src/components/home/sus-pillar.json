@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_home_sus_pillars",
+  "info": {
+    "displayName": "Sustainability Pillar",
+    "icon": "leaf"
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "title_ar": { "type": "string" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_home_brands",
+  "info": {
+    "displayName": "Section Brands",
+    "icon": "shop"
+  },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "title": { "type": "string", "default": "Our Brands" },
+    "title_ar": { "type": "string", "default": "علاماتنا التجارية" },
+    "text": { "type": "text", "default": "Discover our portfolio of premium brands that define quality and innovation in the Iraqi market." },
+    "text_ar": { "type": "text", "default": "اكتشف مجموعة علاماتنا التجارية المتميزة التي تحدد الجودة والابتكار في السوق العراقي." }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_home_abouts",
+  "info": {
+    "displayName": "Section About",
+    "icon": "info-circle"
+  },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "title": { "type": "string", "default": "About Fusteka Group" },
+    "title_ar": { "type": "string", "default": "عن مجموعة فستقة" },
+    "text": { "type": "text", "default": "Headquartered in Basra, Iraq, Fusteka Group is a leading FMCG company with over 20 years of excellence in ice cream production, frozen food manufacturing, and distribution. We combine international quality standards with deep local expertise to serve consumers across Iraq." },
+    "text_ar": { "type": "text", "default": "مجموعة فستقة، ومقرها في البصرة، العراق، هي شركة رائدة في مجال السلع الاستهلاكية سريعة الحركة مع أكثر من 20 عاماً من التميز في إنتاج الآيس كريم وتصنيع الأغذية المجمدة والتوزيع." },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

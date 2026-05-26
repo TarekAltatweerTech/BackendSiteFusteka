@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_home_heroes",
+  "info": {
+    "displayName": "Section Hero",
+    "icon": "star"
+  },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "badge": { "type": "string", "default": "FMCG Excellence in Iraq" },
+    "badge_ar": { "type": "string", "default": "التميز في السلع الاستهلاكية في العراق" },
+    "title": { "type": "text", "default": "Building a Leading FMCG Platform from Iraq to the Region" },
+    "title_ar": { "type": "text", "default": "بناء منصة رائدة للسلع الاستهلاكية من العراق إلى المنطقة" },
+    "subtitle": { "type": "text", "default": "International quality, local expertise, scalable growth." },
+    "subtitle_ar": { "type": "text", "default": "جودة عالمية، خبرة محلية، نمو قابل للتوسع." },
+    "ctaLabel1": { "type": "string", "default": "Explore Our Brands" },
+    "ctaLabel1_ar": { "type": "string", "default": "استكشف علاماتنا التجارية" },
+    "ctaLabel2": { "type": "string", "default": "Our Capabilities" },
+    "ctaLabel2_ar": { "type": "string", "default": "إمكانياتنا" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "stats": { "type": "component", "repeatable": true, "component": "home.hero-stat" }
+  }
+}

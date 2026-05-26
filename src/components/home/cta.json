@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_home_ctas",
+  "info": {
+    "displayName": "Section CTA",
+    "icon": "phone"
+  },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "badge": { "type": "string", "default": "Partner With Us" },
+    "badge_ar": { "type": "string", "default": "شارك معنا" },
+    "title": { "type": "text", "default": "Ready to Partner with a Leading Iraqi FMCG Platform?" },
+    "title_ar": { "type": "text", "default": "هل أنت مستعد للشراكة مع منصة عراقية رائدة في السلع الاستهلاكية؟" },
+    "text": { "type": "text", "default": "We welcome distributor partnerships, retail collaborations, and business inquiries." },
+    "text_ar": { "type": "text", "default": "نرحب بشراكات التوزيع والتعاون التجاري والاستفسارات التجارية." }
+  }
+}

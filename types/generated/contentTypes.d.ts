@@ -629,6 +629,60 @@ export interface ApiContactMessageContactMessage
   };
 }
 
+export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
+  collectionName: 'home_pages';
+  info: {
+    description: 'Home page section content management';
+    displayName: 'Home Page';
+    pluralName: 'home-pages';
+    singularName: 'home-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    getInTouchLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Get in Touch'>;
+    getInTouchLabel_ar: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627'>;
+    learnMoreLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Learn More'>;
+    learnMoreLabel_ar: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0632\u064A\u062F'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::home-page.home-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    readMoreLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Read More'>;
+    readMoreLabel_ar: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0632\u064A\u062F'>;
+    sectionAbout: Schema.Attribute.Component<'home.about', false>;
+    sectionBrands: Schema.Attribute.Component<'home.brands', false>;
+    sectionCapabilities: Schema.Attribute.Component<'home.capabilities', false>;
+    sectionCta: Schema.Attribute.Component<'home.cta', false>;
+    sectionHero: Schema.Attribute.Component<'home.hero', false>;
+    sectionNews: Schema.Attribute.Component<'home.news-section', false>;
+    sectionSustainability: Schema.Attribute.Component<
+      'home.sustainability',
+      false
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    viewAllLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'View All'>;
+    viewAllLabel_ar: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u0639\u0631\u0636 \u0627\u0644\u0643\u0644'>;
+  };
+}
+
 export interface ApiNewsNews extends Struct.CollectionTypeSchema {
   collectionName: 'news_articles';
   info: {
@@ -1260,6 +1314,7 @@ declare module '@strapi/strapi' {
       'api::career-application.career-application': ApiCareerApplicationCareerApplication;
       'api::career.career': ApiCareerCareer;
       'api::contact-message.contact-message': ApiContactMessageContactMessage;
+      'api::home-page.home-page': ApiHomePageHomePage;
       'api::news.news': ApiNewsNews;
       'api::site-setting.site-setting': ApiSiteSettingSiteSetting;
       'api::sustainability.sustainability': ApiSustainabilitySustainability;

@@ -1,0 +1,28 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page",
+    "description": "Home page section content management"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "sectionHero": { "type": "component", "repeatable": false, "component": "home.hero" },
+    "sectionAbout": { "type": "component", "repeatable": false, "component": "home.about" },
+    "sectionBrands": { "type": "component", "repeatable": false, "component": "home.brands" },
+    "sectionCapabilities": { "type": "component", "repeatable": false, "component": "home.capabilities" },
+    "sectionSustainability": { "type": "component", "repeatable": false, "component": "home.sustainability" },
+    "sectionNews": { "type": "component", "repeatable": false, "component": "home.news-section" },
+    "sectionCta": { "type": "component", "repeatable": false, "component": "home.cta" },
+    "learnMoreLabel": { "type": "string", "default": "Learn More" },
+    "learnMoreLabel_ar": { "type": "string", "default": "اقرأ المزيد" },
+    "viewAllLabel": { "type": "string", "default": "View All" },
+    "viewAllLabel_ar": { "type": "string", "default": "عرض الكل" },
+    "getInTouchLabel": { "type": "string", "default": "Get in Touch" },
+    "getInTouchLabel_ar": { "type": "string", "default": "تواصل معنا" },
+    "readMoreLabel": { "type": "string", "default": "Read More" },
+    "readMoreLabel_ar": { "type": "string", "default": "اقرأ المزيد" }
+  }
+}

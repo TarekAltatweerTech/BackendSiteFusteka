@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_home_news_sections",
+  "info": {
+    "displayName": "Section News",
+    "icon": "newspaper"
+  },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "title": { "type": "string", "default": "Latest News" },
+    "title_ar": { "type": "string", "default": "آخر الأخبار" },
+    "subtitle": { "type": "text", "default": "Stay informed with the latest updates, press releases, and industry insights from Fusteka Group." },
+    "subtitle_ar": { "type": "text", "default": "ابق على اطلاع بأحدث التحديثات والبيانات الصحفية والرؤى من مجموعة فستقة." }
+  }
+}

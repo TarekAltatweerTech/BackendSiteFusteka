@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_home_sustainabilities",
+  "info": {
+    "displayName": "Section Sustainability",
+    "icon": "leaf"
+  },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "title": { "type": "string", "default": "Sustainability" },
+    "title_ar": { "type": "string", "default": "الاستدامة" },
+    "text": { "type": "text", "default": "Our commitment to ethical operations, community impact, and responsible production in Iraq." },
+    "text_ar": { "type": "text", "default": "التزامنا بالعمليات الأخلاقية والأثر المجتمعي والإنتاج المسؤول في العراق." },
+    "pillars": { "type": "component", "repeatable": true, "component": "home.sus-pillar" }
+  }
+}

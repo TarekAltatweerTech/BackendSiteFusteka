@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_home_capabilities",
+  "info": {
+    "displayName": "Section Capabilities",
+    "icon": "cog"
+  },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "title": { "type": "string", "default": "Our Capabilities" },
+    "title_ar": { "type": "string", "default": "إمكانياتنا" },
+    "text": { "type": "text", "default": "End-to-end expertise across manufacturing, quality assurance, supply chain, and innovation." },
+    "text_ar": { "type": "text", "default": "خبرة شاملة في التصنيع وضمان الجودة وسلسلة التوريد والابتكار." }
+  }
+}
