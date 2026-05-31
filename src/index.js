@@ -20,9 +20,10 @@ async function setupPublicPermissions(strapi) {
     { action: 'api::sustainability.sustainability.findOne' },
     { action: 'api::site-setting.site-setting.find' },
     { action: 'api::contact-message.contact-message.create' },
-    { action: 'api::career-application.career-application.create' },
-    // Allow public visitors to upload resume/portfolio files attached to their application.
-    { action: 'plugin::upload.content-api.upload' },
+    // NOTE: the public role intentionally does NOT receive the default career-application
+    // `create` action or `plugin::upload.content-api.upload`. CVs/portfolios are submitted
+    // via the hardened endpoint `POST /api/career-applications/submit`, which validates
+    // files server-side (size, MIME, magic bytes) and attaches them atomically.
   ];
 
   for (const perm of permissions) {
@@ -33,6 +34,22 @@ async function setupPublicPermissions(strapi) {
       await strapi.query('plugin::users-permissions.permission').create({
         data: { action: perm.action, role: publicRole.id },
       });
+    }
+  }
+
+  // Revoke previously-granted public permissions if they exist in this DB
+  // (legacy bootstrap granted them; we now route public uploads through a hardened endpoint).
+  const revoked = [
+    'plugin::upload.content-api.upload',
+    'api::career-application.career-application.create',
+  ];
+  for (const action of revoked) {
+    const existing = await strapi
+      .query('plugin::users-permissions.permission')
+      .findOne({ where: { action, role: publicRole.id } });
+    if (existing) {
+      await strapi.query('plugin::users-permissions.permission').delete({ where: { id: existing.id } });
+      strapi.log.warn(`[security] Revoked public permission: ${action}`);
     }
   }
 }

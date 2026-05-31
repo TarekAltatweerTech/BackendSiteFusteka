@@ -5,7 +5,7 @@
     "singularName": "career-application",
     "pluralName": "career-applications",
     "displayName": "Career Application",
-    "description": "Job application submissions"
+    "description": "Job application submissions. Sensitive files (resume, portfolio) are stored in private storage; see src/utils/private-storage.js."
   },
   "options": { "draftAndPublish": false },
   "attributes": {
@@ -20,7 +20,13 @@
       "inversedBy": "applications"
     },
     "coverLetter": { "type": "richtext" },
-    "resume": { "type": "media", "multiple": false, "allowedTypes": ["files"] },
-    "portfolio": { "type": "media", "multiple": false, "allowedTypes": ["files", "images"] }
+    "resumeFile": {
+      "type": "json",
+      "private": true
+    },
+    "portfolioFile": {
+      "type": "json",
+      "private": true
+    }
   }
 }

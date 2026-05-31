@@ -1,3 +1,11 @@
 node_modules
 .tmp
 .env
+
+# Private file storage (CVs, user documents). NEVER commit candidate data.
+# The .gitkeep placeholder is allowed so the directory structure ships
+# with the repo; everything else is excluded.
+storage/private/**
+!storage/private/
+!storage/private/cvs/
+!storage/private/cvs/.gitkeep

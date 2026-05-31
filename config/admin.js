@@ -1,17 +1,20 @@
 module.exports = ({ env }) => ({
   auth: {
-    secret: env('ADMIN_JWT_SECRET', 'fusteka-admin-secret-key-dev'),
+    // No dev default — Strapi will refuse to start without ADMIN_JWT_SECRET set.
+    // Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+    secret: env('ADMIN_JWT_SECRET'),
   },
   apiToken: {
-    salt: env('API_TOKEN_SALT', 'fusteka-token-salt-dev'),
+    salt: env('API_TOKEN_SALT'),
   },
   transfer: {
     token: {
-      salt: env('TRANSFER_TOKEN_SALT', 'fusteka-transfer-salt-dev'),
+      salt: env('TRANSFER_TOKEN_SALT'),
     },
   },
   flags: {
-    nps: env.bool('FLAG_NPS', true),
-    promoteEE: env.bool('FLAG_PROMOTE_EE', true),
+    // Suppress Strapi marketing/EE prompts in the admin UI (also part of the Festeka rebrand).
+    nps: false,
+    promoteEE: false,
   },
 });

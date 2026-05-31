@@ -517,7 +517,7 @@ export interface ApiCareerApplicationCareerApplication
   extends Struct.CollectionTypeSchema {
   collectionName: 'career_applications';
   info: {
-    description: 'Job application submissions';
+    description: 'Job application submissions. Sensitive files (resume, portfolio) are stored in private storage; see src/utils/private-storage.js.';
     displayName: 'Career Application';
     pluralName: 'career-applications';
     singularName: 'career-application';
@@ -540,10 +540,10 @@ export interface ApiCareerApplicationCareerApplication
     > &
       Schema.Attribute.Private;
     phone: Schema.Attribute.String & Schema.Attribute.Required;
-    portfolio: Schema.Attribute.Media<'files' | 'images'>;
+    portfolioFile: Schema.Attribute.JSON & Schema.Attribute.Private;
     position: Schema.Attribute.Relation<'manyToOne', 'api::career.career'>;
     publishedAt: Schema.Attribute.DateTime;
-    resume: Schema.Attribute.Media<'files'>;
+    resumeFile: Schema.Attribute.JSON & Schema.Attribute.Private;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

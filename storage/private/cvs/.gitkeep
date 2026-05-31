@@ -1,0 +1,12 @@
+# This directory holds candidate-uploaded CVs and portfolio files.
+# It is created by src/utils/private-storage.js on first upload, but we
+# keep this placeholder so the path exists immediately after a fresh
+# clone — and so anyone browsing the repo can find the README below.
+#
+# DO NOT commit any real candidate files. The parent `.gitignore` excludes
+# everything under storage/private/ EXCEPT this file (via !.gitkeep).
+#
+# Files here are served ONLY through:
+#   GET /api/career-applications/:id/cv
+#   GET /api/career-applications/:id/portfolio
+# Both endpoints require Strapi admin authentication.
