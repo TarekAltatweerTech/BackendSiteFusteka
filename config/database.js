@@ -17,7 +17,9 @@ module.exports = ({ env }) => {
         database: env('DATABASE_NAME', 'fusteka'),
         user: env('DATABASE_USERNAME', 'postgres'),
         password: env('DATABASE_PASSWORD', ''),
-        ssl: env.bool('DATABASE_SSL', false),
+        ssl: {
+          rejectUnauthorized: false,
+        },
       },
       pool: { min: 0, max: 10 },
     },
